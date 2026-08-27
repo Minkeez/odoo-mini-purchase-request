@@ -1,6 +1,6 @@
 # Odoo Mini Purchase Request
 
-![request-approved](docs\screenshots\request-approved.png)
+![request-approved](/docs/screenshots/request-approved.png)
 
 A hands-on Odoo 19 custom module implementing
 a simple Purchase Request workflow.
@@ -16,17 +16,21 @@ a simple Purchase Request workflow.
 - Docker development environment
 
 ## Architecture:
+```text
 Purchase Request
         |
         | One2many
         v
 Purchase Request Lines
+```
 
+```text
 Purchase Request
         |
         | Many2one
         v
 res.users
+```
 
 ## Tech Stack
 
