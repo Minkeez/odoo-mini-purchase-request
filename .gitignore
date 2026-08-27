@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Odoo
+*.log
+*.pid
+
+# PostgreSQL / Docker local data
+postgres-data/
+odoo-data/
+
+# Temporary files
+*.tmp
+*.bak

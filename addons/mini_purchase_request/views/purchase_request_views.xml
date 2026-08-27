@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- List View -->
+    <record id="mini_purchase_request_view_list" model="ir.ui.view">
+        <field name="name">mini.purchase.request.view.list</field>
+        <field name="model">mini.purchase.request</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Requests">
+                <field name="name"/>
+                <field name="requested_by_id"/>
+                <field name="total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Form View -->
+    <record id="mini_purchase_request_view_form" model="ir.ui.view">
+        <field name="name">mini.purchase.request.view.form</field>
+        <field name="model">mini.purchase.request</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Request">
+                <header>
+                    <button
+                        name="action_submit"
+                        string="Submit"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'submitted'"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,submitted,approved"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <field 
+                            name="name"
+                            readonly="state != 'draft'"
+                        />
+                        <field 
+                            name="requested_by_id"
+                            readonly="state != 'draft'"
+                        />
+                    </group>
+                    <separator string="Items"/>
+                    <field 
+                        name="line_ids"
+                        readonly="state != 'draft'"
+                    >
+                        <list editable="bottom">
+                            <field name="item_name"/>
+                            <field name="quantity"/>
+                            <field name="unit_price"/>
+                            <field name="subtotal" readonly="1"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="total" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Window Action -->
+    <record id="mini_purchase_request_action" model="ir.actions.act_window">
+        <field name="name">Purchase Requests</field>
+        <field name="res_model">mini.purchase.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Menus -->
+    <menuitem
+        id="mini_purchase_request_menu_root"
+        name="Mini Purchase Request"
+        web_icon="base,static/description/modules.png"
+        sequence="10"
+    />
+
+    <menuitem
+        id="mini_purchase_request_menu_requests"
+        name="Requests"
+        parent="mini_purchase_request_menu_root"
+        action="mini_purchase_request_action"
+        sequence="10"
+    />
+
+</odoo>
